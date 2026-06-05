@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyberpunk Sketch Gallery</title>
+    <style>
+      /* Estilização Cyberpunk da Interface */
+      body {
+        margin: 0;
+        background-color: #020307;
+        color: #0ff;
+        font-family: "Courier New", Courier, monospace;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+
+      .hud-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 30px;
+        background: rgba(10, 15, 30, 0.9);
+        border-bottom: 2px solid #e61e78;
+        box-shadow: 0 0 15px rgba(230, 30, 120, 0.3);
+        z-index: 100;
+      }
+
+      .sketch-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-shadow: 0 0 5px #0ff;
+        letter-spacing: 2px;
+      }
+
+      button {
+        background: rgba(0, 255, 255, 0.1);
+        color: #0ff;
+        border: 1px solid #0ff;
+        padding: 10px 20px;
+        font-family: inherit;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background: #0ff;
+        color: #000;
+        box-shadow: 0 0 10px #0ff;
+      }
+
+      /* O Iframe é onde a mágica acontece */
+      iframe {
+        flex-grow: 1;
+        border: none;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hud-controls">
+      <button onclick="mudarSketch(-1)">◀ VOLTAR</button>
+      <div class="sketch-title" id="titulo-display">CARREGANDO...</div>
+      <button onclick="mudarSketch(1)">AVANÇAR ▶</button>
+    </div>
+
+    <iframe id="tela-p5" src="sketch1.html"></iframe>
+
+    <script>
+      // Lista com os arquivos HTML dos seus sketches e os nomes deles
+      const galeria = [
+        {
+          arquivo: "sketch1.html",
+          nome: "EDGERUNNERS: I WILL TAKE YOU TO THE MOON",
+        },
+        { arquivo: "sketch2.html", nome: "BLADERUNNER: YOU LOOK LONELY" },
+        { arquivo: "sketch3.html", nome: "NIGHT DRIVE: IT'S A SIN" },
+        { arquivo: "sketch4.html", nome: "FLY YOU TO THE MOON: BUILDINGS" },
+        { arquivo: "sketch5.html", nome: "DELICATE WEAPON: THE SMOKING MAN" },
+        // Se quiser adicionar mais depois, é só colocar aqui!
+      ];
+
+      let indiceAtual = 0;
+
+      // Função para atualizar a tela
+      function atualizarTela() {
+        document.getElementById("tela-p5").src = galeria[indiceAtual].arquivo;
+        document.getElementById("titulo-display").innerText =
+          galeria[indiceAtual].nome;
+      }
+
+      // Função para avançar ou voltar
+      function mudarSketch(direcao) {
+        // O cálculo com % (módulo) faz com que a lista seja um ciclo infinito (se chegar no fim, volta pro começo)
+        indiceAtual = (indiceAtual + direcao + galeria.length) % galeria.length;
+        atualizarTela();
+      }
+
+      // Carrega o primeiro sketch assim que a página abrir
+      atualizarTela();
+    </script>
+  </body>
+</html>
