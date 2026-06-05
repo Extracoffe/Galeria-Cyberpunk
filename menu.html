@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #020307;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      let yScan = 0;
+      function setup() {
+        createCanvas(windowWidth, windowHeight);
+      }
+      function draw() {
+        background(2, 3, 7, 80);
+
+        // Grade cibernética
+        stroke(0, 255, 150, 30);
+        strokeWeight(1);
+        for (let i = 0; i < width; i += 50) line(i, 0, i, height);
+        for (let i = 0; i < height; i += 50) line(0, i, width, i);
+
+        yScan += 3;
+        if (yScan > height + 50) yScan = -50;
+
+        stroke(0, 255, 255, 200);
+        strokeWeight(3);
+        line(0, yScan, width, yScan);
+
+        noStroke();
+        fill(0, 255, 255, 50);
+        rect(0, yScan - 30, width, 30);
+
+        fill(0, 255, 150, 150);
+        textFont("Courier New");
+        textSize(20);
+        textAlign(CENTER, CENTER);
+        text("ACESSO AUTORIZADO ao SISTEMA NEURAL", width / 2, height / 2 - 80);
+        textSize(14);
+        text(
+          "SELECIONE UMA DIRETRIZ DE NAVEGAÇÃO ABAIXO",
+          width / 2,
+          height / 2 - 50,
+        );
+      }
+      function windowResized() {
+        resizeCanvas(windowWidth, windowHeight);
+      }
+    </script>
+  </body>
+</html>
