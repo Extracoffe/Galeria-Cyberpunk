@@ -40,7 +40,6 @@ function setup() {
     });
   }
 
-  // Gera o Skyline Procedural
   randomSeed(101);
   for (let i = 0; i < 40; i++) {
     let zDepth = random();
@@ -59,9 +58,6 @@ function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
 
-// ====================================================================
-// LÓGICA DE TOCAR/PAUSAR A MÚSICA
-// ====================================================================
 function toggleAudio() {
   if (bgMusic.isPlaying()) {
     bgMusic.pause();
@@ -83,12 +79,8 @@ function draw() {
 
   frameTime += 0.05;
 
-  // Velocidade global do movimento reduzida para um "Night Drive" relaxante
   let driveSpeed = frameTime * 0.2;
 
-  // ====================================================================
-  // 1. CÉU E PARALLAX DO SKYLINE (FUNDO)
-  // ====================================================================
   for (let y = 0; y < 150; y++) {
     let t = y / 150;
     let baseCol = lerpColor(color(10, 15, 40), color(40, 25, 60), t);
@@ -96,12 +88,10 @@ function draw() {
     viewBuf.rect(0, y, 400, 1);
   }
 
-  // Lasers varrendo o céu
   viewBuf.fill(0, 255, 255, 15);
   let laserX1 = 150 + sin(frameTime * 0.5) * 100;
   viewBuf.triangle(laserX1, 140, laserX1 - 40, 0, laserX1 + 40, 0);
 
-  // Skyline com Parallax mais lento
   for (let b of skyline) {
     let moveX = (b.baseX - frameTime * 8 * b.depth) % 600;
     if (moveX < -100) moveX += 600;
@@ -112,7 +102,6 @@ function draw() {
     viewBuf.fill(bCol);
     viewBuf.rect(moveX, bY, b.w, b.h);
 
-    // Luzes dos prédios
     let winAlpha = map(b.depth, 0, 1, 30, 120);
     viewBuf.fill(255, 220, 150, winAlpha);
     for (let wx = moveX + 4; wx < moveX + b.w - 4; wx += 6) {
@@ -127,9 +116,6 @@ function draw() {
     }
   }
 
-  // ====================================================================
-  // 2. A RUA E AS LINHAS DE ASFALTO (PSEUDO-3D SUAVE)
-  // ====================================================================
   viewBuf.fill(12, 12, 22);
   viewBuf.beginShape();
   viewBuf.vertex(0, 225);
@@ -142,7 +128,6 @@ function draw() {
   viewBuf.triangle(0, 160, 170, 140, 0, 225);
   viewBuf.triangle(400, 160, 230, 140, 400, 225);
 
-  // Linhas Centrais Animadas vindo em direção à tela
   viewBuf.fill(200, 200, 200, 120);
   for (let i = 0; i < 6; i++) {
     let z = (i * 0.166 + driveSpeed * 1.5) % 1.0;
@@ -155,9 +140,6 @@ function draw() {
     if (ly < 225) viewBuf.rect(198, ly, lw, lh);
   }
 
-  // ====================================================================
-  // 3. LADO ESQUERDO: POSTES DE LUZ PASSANDO
-  // ====================================================================
   for (let i = 0; i < 5; i++) {
     let z = (i * 0.2 + driveSpeed) % 1.0;
     let pZ = Math.pow(z, 2.5);
@@ -174,9 +156,6 @@ function draw() {
     viewBuf.ellipse(px + 2 * s, py - 100 * s, 6 * s, 6 * s);
   }
 
-  // ====================================================================
-  // 4. LADO DIREITO: MEGA OUTDOORS CORPORATIVOS
-  // ====================================================================
   for (let i = 0; i < 5; i++) {
     let z = (i * 0.2 + driveSpeed) % 1.0;
     let pZ = Math.pow(z, 2.5);
@@ -197,9 +176,6 @@ function draw() {
     viewBuf.rect(px + 10 * s, py - 20 * s, 10 * s, 15 * s);
   }
 
-  // ====================================================================
-  // 5. REFLEXOS MOLHADOS
-  // ====================================================================
   for (let ry = 140; ry < 225; ry += 2) {
     let widthSpread = map(ry, 140, 225, 50, 180);
     let centerX = 200;
@@ -215,9 +191,6 @@ function draw() {
     }
   }
 
-  // ====================================================================
-  // 6. O CARRO (AMORTECEDORES SUAVES)
-  // ====================================================================
   let bounce = sin(frameTime * 15) * 0.5;
   let cX = 160;
   let cY = 145 + bounce;
@@ -280,9 +253,6 @@ function draw() {
     viewBuf.rect(215 + (ry - 165) * 0.5 + wave, ry, 25 + (ry - 165) * 0.2, 1);
   }
 
-  // ====================================================================
-  // 7. CHUVA VOLUMÉTRICA
-  // ====================================================================
   viewBuf.fill(120, 160, 255, 120);
   for (let drop of rain) {
     viewBuf.rect(drop.x, drop.y, 1, drop.len);
@@ -294,9 +264,6 @@ function draw() {
     }
   }
 
-  // ====================================================================
-  // 8. RENDERIZAÇÃO FINAL COM FILTRO CRT
-  // ====================================================================
   let scaleX = width / viewBuf.width;
   let scaleY = height / viewBuf.height;
   let s = min(scaleX, scaleY);
@@ -306,7 +273,6 @@ function draw() {
   let x = (width - w) / 2;
   let y = (height - h) / 2;
 
-  // Aberração Cromática
   blendMode(SCREEN);
   tint(255, 0, 0, 255);
   image(viewBuf, x - 3, y, w, h);
@@ -317,11 +283,9 @@ function draw() {
   blendMode(BLEND);
   noTint();
 
-  // Scanlines do CRT
   fill(0, 0, 0, 85);
   for (let i = y; i < y + h; i += 4) rect(x, i, w, 2);
 
-  // Vinheta
   fill(0, 0, 0, 150);
   rect(x, y, w, h * 0.1);
   rect(x, y + h * 0.9, w, h * 0.1);

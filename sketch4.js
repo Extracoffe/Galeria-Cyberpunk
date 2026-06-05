@@ -1,8 +1,3 @@
-// ====================================================================
-// MOTOR GRÁFICO CYBERPUNK: "FLY ME TO THE MOON" - GEMINI PRO MAX EDITION
-// RENDERIZADO EM CAMADAS - RESOLUÇÃO NATIVA: 400x500 (Retrato)
-// ====================================================================
-
 let viewBuf;
 let smokeParticles = [];
 let stars = [];
@@ -33,7 +28,6 @@ function setup() {
   playBtn.style("font-family", "monospace");
   playBtn.style("cursor", "pointer");
 
-  // Ação de clique corrigida (descomentada)
   playBtn.mousePressed(toggleAudio);
 
   for (let i = 0; i < 150; i++) {
@@ -73,9 +67,6 @@ function draw() {
   viewBuf.noStroke();
   frameTime += 0.05;
 
-  // ====================================================================
-  // 1. CÉU NOTURNO (PIXELADO)
-  // ====================================================================
   for (let y = 0; y < 350; y += 3) {
     let t = y / 350;
     let baseCol = lerpColor(color(2, 4, 15), color(35, 45, 120), t);
@@ -89,9 +80,6 @@ function draw() {
     viewBuf.rect(s.x, s.y, s.size, s.size);
   }
 
-  // ====================================================================
-  // 2. A LUA GIGANTE
-  // ====================================================================
   let mX = 200,
     mY = 120,
     mR = 240;
@@ -109,9 +97,6 @@ function draw() {
   viewBuf.rect(mX - 70, mY - 30, 30, 20, 3);
   viewBuf.rect(mX + 60, mY + 60, 40, 30, 3);
 
-  // ====================================================================
-  // 3. O FOGUETE E A FUMAÇA
-  // ====================================================================
   rocketY -= 0.5;
   if (rocketY < -100) rocketY = 320;
 
@@ -155,9 +140,6 @@ function draw() {
   viewBuf.fill(0, 255, 255);
   viewBuf.rect(198, rocketY - 2, 4, 4);
 
-  // ====================================================================
-  // 4. A MEGACIDADE: PRÉDIOS E LEDS
-  // ====================================================================
   let ledColors = [
     color(0, 255, 255),
     color(255, 20, 147),
@@ -195,9 +177,6 @@ function draw() {
     }
   }
 
-  // ====================================================================
-  // 5. A PASSARELA DE NEON
-  // ====================================================================
   let pY = 320;
   viewBuf.fill(10, 12, 18);
   viewBuf.rect(70, pY, 260, 25);
@@ -231,9 +210,6 @@ function draw() {
   viewBuf.fill(200, 230, 255);
   viewBuf.rect(308, 310, 14, 20);
 
-  // ====================================================================
-  // 6. O TELHADO
-  // ====================================================================
   let roofY = 440;
   viewBuf.fill(0);
   viewBuf.beginShape();
@@ -257,97 +233,77 @@ function draw() {
   viewBuf.fill(0, 255, 255, 40);
   viewBuf.triangle(380, 500, 330, roofY, 250, 500);
 
-  // ====================================================================
-  // 7. MICRO-ESCULTURA PIXEL ART ABSOLUTA: DAVID & LUCY
-  // ====================================================================
   let cx = 200,
-    cy = 435; // Centro da base do casal
+    cy = 435;
 
-  // --- LUCY (Lado Esquerdo, Recostada) ---
-  let lX = cx - 12; // Eixo X da Lucy
+  let lX = cx - 12;
   let lY = cy;
 
-  // Pernas / Botas Pretas da Lucy
   viewBuf.fill(25, 25, 30);
-  viewBuf.rect(lX - 18, lY - 12, 18, 12); // Coxa
-  viewBuf.rect(lX - 22, lY - 4, 12, 14); // Bota/Panturrilha
-  viewBuf.fill(255, 50, 150); // Faixa Neon Rosa na bota
+  viewBuf.rect(lX - 18, lY - 12, 18, 12);
+  viewBuf.rect(lX - 22, lY - 4, 12, 14);
+  viewBuf.fill(255, 50, 150);
   viewBuf.rect(lX - 20, lY + 2, 8, 2);
 
-  // Torso / Roupa
-  viewBuf.fill(220, 220, 230); // Jaqueta Branca Caída
+  viewBuf.fill(220, 220, 230);
   viewBuf.rect(lX - 18, lY - 26, 14, 16);
-  viewBuf.fill(30, 30, 35); // Body / Roupa de baixo Preta
+  viewBuf.fill(30, 30, 35);
   viewBuf.rect(lX - 12, lY - 32, 14, 22);
 
-  // Neon Cruzando o Body da Lucy
-  viewBuf.fill(0, 255, 255); // Ciano
+  viewBuf.fill(0, 255, 255);
   viewBuf.rect(lX - 10, lY - 18, 10, 2);
-  viewBuf.fill(255, 40, 120); // Rosa
+  viewBuf.fill(255, 40, 120);
   viewBuf.rect(lX - 8, lY - 24, 10, 2);
 
-  // Pele Rosto/Pescoço (Virada para o David)
   viewBuf.fill(255, 230, 230);
-  viewBuf.rect(lX - 6, lY - 38, 8, 6); // Pescoço
-  viewBuf.rect(lX, lY - 42, 6, 8); // Perfil do rosto
+  viewBuf.rect(lX - 6, lY - 38, 8, 6);
+  viewBuf.rect(lX, lY - 42, 6, 8);
 
-  // Cabelo Pastel Dourado/Branco
   viewBuf.fill(240, 245, 255);
-  viewBuf.rect(lX - 16, lY - 46, 18, 12); // Volume Topo
-  viewBuf.rect(lX - 18, lY - 36, 8, 14); // Nuca/Queda
-  viewBuf.rect(lX - 4, lY - 46, 6, 10); // Franja
+  viewBuf.rect(lX - 16, lY - 46, 18, 12);
+  viewBuf.rect(lX - 18, lY - 36, 8, 14);
+  viewBuf.rect(lX - 4, lY - 46, 6, 10);
 
-  // Pontas de Neon do Cabelo da Lucy
-  viewBuf.fill(0, 255, 255); // Ponta Ciano
+  viewBuf.fill(0, 255, 255);
   viewBuf.rect(lX - 16, lY - 22, 6, 4);
-  viewBuf.fill(255, 50, 150); // Ponta Rosa
+  viewBuf.fill(255, 50, 150);
   viewBuf.rect(lX - 2, lY - 36, 4, 4);
 
-  // --- DAVID (Lado Direito, Abraçando) ---
-  let dX = cx + 8; // Eixo X do David
+  let dX = cx + 8;
   let dY = cy;
 
-  // Calça e Botas Cinza
   viewBuf.fill(30, 30, 35);
-  viewBuf.rect(dX - 8, dY - 10, 16, 12); // Perna direita
-  viewBuf.rect(dX, dY - 5, 12, 16); // Bota
-  viewBuf.fill(200, 220, 30); // Listra Amarela na bota
+  viewBuf.rect(dX - 8, dY - 10, 16, 12);
+  viewBuf.rect(dX, dY - 5, 12, 16);
+  viewBuf.fill(200, 220, 30);
   viewBuf.rect(dX + 6, dY + 6, 6, 4);
 
-  // Jaqueta Amarela de Paramédico
-  viewBuf.fill(210, 220, 30); // Amarelo vibrante
-  viewBuf.rect(dX - 14, dY - 34, 22, 26); // Costas Largas
-  viewBuf.fill(160, 170, 20); // Sombras das dobras
+  viewBuf.fill(210, 220, 30);
+  viewBuf.rect(dX - 14, dY - 34, 22, 26);
+  viewBuf.fill(160, 170, 20);
   viewBuf.rect(dX + 4, dY - 32, 6, 22);
   viewBuf.rect(dX - 12, dY - 12, 18, 4);
 
-  // Cruz Verde de EMT nas costas! (Micro Pixel Art)
   viewBuf.fill(0, 220, 100);
-  viewBuf.rect(dX - 8, dY - 26, 4, 12); // Cruz Vertical
-  viewBuf.rect(dX - 12, dY - 22, 12, 4); // Cruz Horizontal
+  viewBuf.rect(dX - 8, dY - 26, 4, 12);
+  viewBuf.rect(dX - 12, dY - 22, 12, 4);
 
-  // Gola Alta Gigante
-  viewBuf.fill(220, 240, 40); // Exterior da gola
+  viewBuf.fill(220, 240, 40);
   viewBuf.rect(dX - 16, dY - 40, 22, 8);
-  viewBuf.fill(100, 110, 120); // Forro Interno cinza/prata
+  viewBuf.fill(100, 110, 120);
   viewBuf.rect(dX - 14, dY - 42, 18, 4);
 
-  // Braço abraçando a Lucy (Vindo de trás)
   viewBuf.fill(180, 190, 25);
   viewBuf.rect(dX - 32, dY - 22, 20, 8);
 
-  // Cabeça, Pele e Cabelo
-  viewBuf.fill(200, 150, 110); // Tom de pele do pescoço
+  viewBuf.fill(200, 150, 110);
   viewBuf.rect(dX - 6, dY - 45, 8, 6);
-  viewBuf.fill(20, 15, 15); // Lado da cabeça raspado
+  viewBuf.fill(20, 15, 15);
   viewBuf.rect(dX + 2, dY - 48, 8, 10);
-  viewBuf.fill(45, 35, 30); // Cabelo espetado escuro no topo
+  viewBuf.fill(45, 35, 30);
   viewBuf.rect(dX - 6, dY - 52, 16, 6);
-  viewBuf.rect(dX - 4, dY - 54, 8, 2); // Ponta dos espetos
+  viewBuf.rect(dX - 4, dY - 54, 8, 2);
 
-  // ====================================================================
-  // 8. TEXTO DE RODAPÉ
-  // ====================================================================
   viewBuf.fill(100, 200, 255);
   viewBuf.textAlign(CENTER, CENTER);
   viewBuf.textFont("Courier New");
@@ -362,9 +318,6 @@ function draw() {
   viewBuf.textSize(10);
   viewBuf.text("P I X E L   J E F F   T R I B U T E", 200, 490);
 
-  // ====================================================================
-  // 9. RENDERIZAÇÃO FINAL COM FILTRO CRT
-  // ====================================================================
   let scaleX = width / viewBuf.width;
   let scaleY = height / viewBuf.height;
   let s = min(scaleX, scaleY);
@@ -405,9 +358,6 @@ function drawNeonGlow(x, y, r, col) {
   viewBuf.pop();
 }
 
-// ====================================================================
-// FUNÇÃO DE ÁUDIO CORRIGIDA
-// ====================================================================
 function toggleAudio() {
   if (!bgMusic.isLoaded()) {
     console.log("A música ainda está carregando...");

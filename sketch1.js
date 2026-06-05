@@ -7,14 +7,12 @@ let numFlocos = 700;
 let numEstrelas = 350;
 let palette;
 
-// --- SISTEMA DE ANIMAÇÃO DO FOGUETE ---
 let fogueteY;
 let fogueteAtivo = false;
 let tempoProximaDecolagem = 120;
 let particulasFumaca = [];
 let chaoY;
 
-// --- SISTEMA DE ÁUDIO ---
 let musica;
 let somLigado = false;
 let statusAudio = "Carregando música...";
@@ -45,7 +43,6 @@ function setup() {
   noSmooth();
   frameRate(60);
 
-  // Inicialização das camadas independentes
   bgSky = createGraphics(windowWidth, windowHeight);
   bgMoon = createGraphics(windowWidth, windowHeight);
   bgGround = createGraphics(windowWidth, windowHeight);
@@ -57,37 +54,34 @@ function setup() {
   bgGround.noSmooth();
   bgGround.noStroke();
 
-  // Paleta de Cores Expandida
   palette = {
-    S: color(10, 12, 20), // Contornos / Sombras escuras / Botas
-    P: color(250, 220, 200), // Pele (Luz)
-    p: color(210, 175, 155), // Pele (Sombra)
+    S: color(10, 12, 20),
+    P: color(250, 220, 200),
+    p: color(210, 175, 155),
 
-    // David Martinez
-    H: color(30, 32, 40), // Cabelo Base
-    h: color(50, 55, 70), // Cabelo Brilho
-    K: color(75, 80, 100), // Cabelo Extremo Brilho
-    Y: color(255, 240, 50), // Jaqueta Amarela (Luz)
-    y: color(200, 170, 15), // Jaqueta Amarela (Sombra)
-    j: color(140, 115, 5), // Jaqueta Amarela (Sombra Oculta)
-    C: color(0, 245, 255), // Neon Ciano Ativo
-    c: color(0, 150, 180), // Neon Ciano Sombra
-    D: color(38, 42, 58), // Calça (Sombra)
-    d: color(60, 70, 95), // Calça (Meio-tom)
-    M: color(95, 110, 145), // Calça (Luz / Reflexo)
-    A: color(110, 115, 125), // Alças metálicas / Harness
+    H: color(30, 32, 40),
+    h: color(50, 55, 70),
+    K: color(75, 80, 100),
+    Y: color(255, 240, 50),
+    y: color(200, 170, 15),
+    j: color(140, 115, 5),
+    C: color(0, 245, 255),
+    c: color(0, 150, 180),
+    D: color(38, 42, 58),
+    d: color(60, 70, 95),
+    M: color(95, 110, 145),
+    A: color(110, 115, 125),
 
-    // Lucy
-    W: color(255, 255, 255), // Casaco Branco (Luz)
-    w: color(190, 200, 215), // Casaco (Sombra Azulada)
-    g: color(135, 145, 165), // Casaco (Sombra Oclusão)
-    L: color(160, 255, 225), // Cabelo (Tom Menta)
-    l: color(250, 150, 200), // Cabelo (Tom Rosa)
-    u: color(190, 120, 235), // Cabelo (Tom Roxo Transição)
-    B: color(20, 22, 30), // Traje Netrunner (Preto)
-    b: color(45, 50, 68), // Traje Netrunner (Cinza)
-    v: color(75, 85, 115), // Traje Netrunner (Reflexo)
-    E: color(255, 64, 128), // Neon Rosa do traje
+    W: color(255, 255, 255),
+    w: color(190, 200, 215),
+    g: color(135, 145, 165),
+    L: color(160, 255, 225),
+    l: color(250, 150, 200),
+    u: color(190, 120, 235),
+    B: color(20, 22, 30),
+    b: color(45, 50, 68),
+    v: color(75, 85, 115),
+    E: color(255, 64, 128),
   };
 
   iniciarParticulas();
@@ -107,25 +101,18 @@ function windowResized() {
 }
 
 function draw() {
-  // 1. Espaço Profundo
   image(bgSky, 0, 0);
 
-  // Estrelas piscando atrás da Lua
   animarEstrelas();
 
-  // 2. Lua Gigante Cortada no Topo
   image(bgMoon, 0, 0);
 
-  // 3. O Foguete (Surgindo dinamicamente de trás do chão)
   gerenciarFoguete();
 
-  // 4. Solo Lunar e Personagens Corrigidos
   image(bgGround, 0, 0);
 
-  // Poeira Cósmica
   animarNeve();
 
-  // HUD de Áudio Inferior
   if (!somLigado) {
     fill(0, 255, 255, 130 + sin(frameCount * 0.1) * 125);
     textAlign(CENTER);
@@ -138,7 +125,6 @@ function draw() {
     );
   }
 
-  // Renderizador do Botão do Canto Superior Direito
   desenharBotaoAudio();
 }
 
@@ -152,7 +138,6 @@ function desenharBotaoAudio() {
   let btnW = 140;
   let btnH = 32;
 
-  // Moldura Cyberpunk
   stroke(0, 245, 255, 150);
   strokeWeight(1.5);
   fill(10, 12, 20, 220);
@@ -181,7 +166,6 @@ function mousePressed() {
   let btnW = 140;
   let btnH = 32;
 
-  // Detecção de clique no botão
   if (
     mouseX >= btnX &&
     mouseX <= btnX + btnW &&
@@ -200,7 +184,6 @@ function mousePressed() {
       }
     }
   } else {
-    // Clique fora ativa caso esteja mudo
     if (!somLigado && musica && musica.isLoaded()) {
       musica.loop();
       musica.setVolume(0.35);
@@ -208,10 +191,6 @@ function mousePressed() {
     }
   }
 }
-
-// ====================================================================
-// MOTOR DO FOGUETE
-// ====================================================================
 
 function gerenciarFoguete() {
   let centroX = width / 2;
@@ -242,7 +221,6 @@ function gerenciarFoguete() {
 
     noStroke();
 
-    // Boosters Laterais
     fill(100, 105, 120);
     rect(centroX - 22, fogueteY + 35, 7, 45, 3);
     rect(centroX + 15, fogueteY + 35, 7, 45, 3);
@@ -250,7 +228,6 @@ function gerenciarFoguete() {
     rect(centroX - 20, fogueteY + 35, 3, 45);
     rect(centroX + 15, fogueteY + 35, 3, 45);
 
-    // Cones dos Boosters
     fill(180, 60, 60);
     triangle(
       centroX - 22,
@@ -269,7 +246,6 @@ function gerenciarFoguete() {
       fogueteY + 23,
     );
 
-    // Fuselagem Central
     fill(225, 230, 240);
     rect(centroX - 14, fogueteY, 28, 80, 4);
     fill(170, 175, 190);
@@ -278,7 +254,6 @@ function gerenciarFoguete() {
     fill(30, 35, 45);
     rect(centroX - 14, fogueteY + 50, 28, 6);
 
-    // Nariz do Foguete
     fill(255);
     triangle(
       centroX - 14,
@@ -291,7 +266,6 @@ function gerenciarFoguete() {
     fill(200, 205, 220);
     triangle(centroX, fogueteY, centroX + 14, fogueteY, centroX, fogueteY - 45);
 
-    // Asas
     fill(190, 40, 40);
     triangle(
       centroX - 22,
@@ -310,12 +284,10 @@ function gerenciarFoguete() {
       fogueteY + 80,
     );
 
-    // Janelas
     fill(0, 210, 255);
     circle(centroX, fogueteY + 12, 7);
     circle(centroX, fogueteY + 28, 7);
 
-    // Fogo dos Motores
     let flutuarFogo = random(0, 18);
     fill(255, 255, 240);
     triangle(
@@ -355,7 +327,6 @@ function gerenciarFoguete() {
     );
   }
 
-  // Fumaça física
   for (let i = particulasFumaca.length - 1; i >= 0; i--) {
     let p = particulasFumaca[i];
     p.y += 0.2;
@@ -369,10 +340,6 @@ function gerenciarFoguete() {
     if (p.opacidade <= 0) particulasFumaca.splice(i, 1);
   }
 }
-
-// ====================================================================
-// PARTÍCULAS DE AMBIENTE
-// ====================================================================
 
 function iniciarParticulas() {
   for (let i = 0; i < numFlocos; i++) {
@@ -427,22 +394,16 @@ function animarEstrelas() {
   }
 }
 
-// ====================================================================
-// RENDERIZADOR DO CENÁRIO E PIXEL ART
-// ====================================================================
-
 function renderizarCenario() {
   bgSky.clear();
   bgMoon.clear();
   bgGround.clear();
 
-  // Céu
   for (let y = 0; y < height; y += px) {
     bgSky.fill(lerpColor(color(3, 4, 8), color(12, 14, 26), y / height));
     bgSky.rect(0, y, width, px);
   }
 
-  // Lua Colossal Superior
   let cx = width / 2;
   let cy = 0;
 
@@ -469,7 +430,6 @@ function renderizarCenario() {
     }
   }
 
-  // Horizonte
   let gridW = ceil(width / px);
   let gridH = ceil(height / px);
   let chaoGridY = gridH - 32;
@@ -490,11 +450,6 @@ function renderizarCenario() {
     );
   }
 
-  // ====================================================================
-  // RECONSTRUÇÃO DOS PERSONAGENS (MATRIZ AJUSTADA)
-  // ====================================================================
-
-  // --- DAVID MARTINEZ ---
   let dx = floor(gridW / 2) - 45;
   let dy = chaoGridY - 42;
 
@@ -658,11 +613,9 @@ function renderizarCenario() {
     "WWWWSSSS        WWWWSSSS",
   );
 
-  // --- LUCY (Cabelo Lapidado - Sem Puxadas e Formato Bob Fluido) ---
   let lx = floor(gridW / 2) + 18;
   let ly = chaoGridY - 42;
 
-  // Redesenhado completamente para criar uma curvatura arredondada natural nas pontas
   desenharPixelStr(
     bgGround,
     lx + 8,
@@ -824,7 +777,6 @@ function renderizarCenario() {
   );
 }
 
-// Injeção de Matriz de Pixels tratada
 function desenharPixelStr(
   buffer,
   x1,

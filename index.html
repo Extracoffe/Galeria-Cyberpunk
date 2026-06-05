@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cyberpunk Sketch Gallery</title>
     <style>
-      /* Estilização Cyberpunk da Interface */
       body {
         margin: 0;
         background-color: #020307;
@@ -53,7 +52,6 @@
         box-shadow: 0 0 10px #0ff;
       }
 
-      /* O Iframe é onde a mágica acontece */
       iframe {
         flex-grow: 1;
         border: none;
@@ -72,7 +70,6 @@
     <iframe id="tela-p5" src="sketch1.html"></iframe>
 
     <script>
-      // Lista com os arquivos HTML dos seus sketches e os nomes deles
       const galeria = [
         {
           arquivo: "sketch1.html",
@@ -82,26 +79,22 @@
         { arquivo: "sketch3.html", nome: "NIGHT DRIVE: IT'S A SIN" },
         { arquivo: "sketch4.html", nome: "FLY YOU TO THE MOON: BUILDINGS" },
         { arquivo: "sketch5.html", nome: "DELICATE WEAPON: THE SMOKING MAN" },
-        // Se quiser adicionar mais depois, é só colocar aqui!
+        { arquivo: "sketch6.html", nome: "CHAOTIC CITY AMBIENCE" },
       ];
 
       let indiceAtual = 0;
 
-      // Função para atualizar a tela
       function atualizarTela() {
         document.getElementById("tela-p5").src = galeria[indiceAtual].arquivo;
         document.getElementById("titulo-display").innerText =
           galeria[indiceAtual].nome;
       }
 
-      // Função para avançar ou voltar
       function mudarSketch(direcao) {
-        // O cálculo com % (módulo) faz com que a lista seja um ciclo infinito (se chegar no fim, volta pro começo)
         indiceAtual = (indiceAtual + direcao + galeria.length) % galeria.length;
         atualizarTela();
       }
 
-      // Carrega o primeiro sketch assim que a página abrir
       atualizarTela();
     </script>
   </body>

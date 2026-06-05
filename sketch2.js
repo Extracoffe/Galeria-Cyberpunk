@@ -3,13 +3,10 @@ let rain = [];
 let spinners = [];
 let frameTime = 0;
 
-// Variáveis de Áudio e Interface
 let bgMusic;
 let playBtn;
 
-// O preload carrega a música antes do código rodar
 function preload() {
-  // ATENÇÃO: O nome do arquivo aqui deve ser EXATAMENTE igual ao que você fez upload!
   soundFormats("mp3", "ogg");
   bgMusic = loadSound("memory_reboot.mp3");
 }
@@ -21,10 +18,8 @@ function setup() {
   viewBuf.noSmooth();
   noSmooth();
 
-  // Criação do Botão Cyberpunk para Tocar/Pausar a música
   playBtn = createButton("▶ PLAY MEMORY REBOOT");
   playBtn.position(20, 20);
-  // Estilização CSS via p5.js
   playBtn.style("background-color", "rgba(255, 20, 120, 0.6)");
   playBtn.style("color", "#0ff");
   playBtn.style("border", "1px solid #0ff");
@@ -34,7 +29,6 @@ function setup() {
   playBtn.style("cursor", "pointer");
   playBtn.style("border-radius", "4px");
   playBtn.style("backdrop-filter", "blur(4px)");
-  // Ação de clique
   playBtn.mousePressed(toggleAudio);
 
   for (let i = 0; i < 150; i++) {
@@ -60,7 +54,6 @@ function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
 
-// Lógica de Tocar e Pausar
 function toggleAudio() {
   if (bgMusic.isPlaying()) {
     bgMusic.pause();
@@ -81,9 +74,6 @@ function draw() {
 
   frameTime += 0.05;
 
-  // ====================================================================
-  // 1. CÉU, PLANETA E SMOG
-  // ====================================================================
   for (let y = 0; y < 185; y++) {
     let t = y / 185;
     let baseCol = lerpColor(color(2, 3, 8), color(15, 20, 40), t);
@@ -96,9 +86,6 @@ function draw() {
   viewBuf.fill(2, 4, 9, 60);
   viewBuf.ellipse(315, 65, 65, 65);
 
-  // ====================================================================
-  // 2. MEGAPRÉDIOS (COM ANTENAS)
-  // ====================================================================
   let buildings = [
     { x: -10, w: 45, h: 150, c: [6, 9, 15] },
     { x: 40, w: 35, h: 95, c: [8, 12, 22] },
@@ -135,9 +122,6 @@ function draw() {
     }
   }
 
-  // ====================================================================
-  // 3. O OLHO GIGANTE COM FEIXE VOLUMÉTRICO E OUTROS NEONS
-  // ====================================================================
   let eX = 110,
     eY = 45;
   let beamAngle = sin(frameTime * 0.8) * 0.5 + HALF_PI + 0.1;
@@ -194,9 +178,6 @@ function draw() {
   viewBuf.triangle(tX, tY - 20, tX - 25, tY + 20, tX + 25, tY + 20);
   viewBuf.noStroke();
 
-  // ====================================================================
-  // 4. TRÁFEGO AÉREO (SPINNERS)
-  // ====================================================================
   for (let sp of spinners) {
     viewBuf.fill(red(sp.c), green(sp.c), blue(sp.c), 150);
     viewBuf.rect(sp.x, sp.y, 8, 1);
@@ -214,9 +195,6 @@ function draw() {
     }
   }
 
-  // ====================================================================
-  // 5. A JOI HOLOGRÁFICA
-  // ====================================================================
   let jX = 200,
     jY = 90;
   let alphaJoi = 200 + noise(frameTime * 4) * 20;
@@ -349,9 +327,6 @@ function draw() {
   }
   viewBuf.pop();
 
-  // ====================================================================
-  // 6. O DECK, NEBLINA E K
-  // ====================================================================
   let deckY = 185;
   let kX = 275,
     kY = deckY - 18;
@@ -407,9 +382,6 @@ function draw() {
   viewBuf.rect(kX + 14, kY - 20, 2, 18);
   viewBuf.rect(kX + 11, kY - 40, 1, 4);
 
-  // ====================================================================
-  // 7. CHUVA VOLUMÉTRICA
-  // ====================================================================
   for (let drop of rain) {
     let inJoi = drop.x > 150 && drop.x < 250 && drop.y > 50 && drop.y < 160;
     viewBuf.fill(inJoi ? color(255, 150, 200, 160) : color(100, 150, 200, 130));
@@ -424,9 +396,6 @@ function draw() {
     }
   }
 
-  // ====================================================================
-  // 8. RENDER FINAL
-  // ====================================================================
   let scaleX = width / viewBuf.width;
   let scaleY = height / viewBuf.height;
   let s = min(scaleX, scaleY);
